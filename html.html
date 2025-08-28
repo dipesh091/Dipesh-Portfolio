@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Basics</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .mb-0 {
+            margin-bottom: 0 !important;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .code-example {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+        .output-box {
+            background: white;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .tag-explanation {
+            background: #e7f3ff;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            margin: 15px 0;
+        }
+
+        html, body {
+        height: 100%;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .container {
+        flex: 1;
+    }
+
+    /* footer {
+        background:#2c3e50;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: auto; 
+        width: 100%;
+    } */
+
+    </style>
+</head>
+<body>
+    <header class="text-white text-center py-4 mb-0" 
+        style="background: linear-gradient(135deg, #1a252f, #2c3e50);
+               box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+               border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <h1>HTML (Hyper Text Markup Language) Basics</h1>
+    <p class="mb-0">The Building Blocks of Web Pages</p>
+    </header>
+
+    <!-- Menu Bar -->
+    <nav class="menu-bar">
+        <div class="menu-container">
+            <a href="index.html" class="menu-item">Home</a>
+            <a href="fullstack.html" class="menu-item">Full Stack</a>
+            <a href="html.html" class="menu-item active">HTML</a>
+            <a href="css.html" class="menu-item">CSS</a>
+            <a href="bootstrap.html" class="menu-item">Bootstrap</a>
+            <a href="javascript.html" class="menu-item">JavaScript</a>
+            <a href="project.html" class="menu-item">Project</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="content">
+            <h2>What is HTML?</h2>
+            <p>
+                HTML (HyperText Markup Language) is like the skeleton of a web page. Think of it as the blueprint 
+                that tells the browser what content to display and how to structure it. Just like building a house, 
+                you start with the frame (HTML), then add the styling (CSS), and finally the interactive features (JavaScript).
+            </p>
+
+            <p>
+                HTML uses "tags" to mark up different types of content. These tags are like labels that tell the browser: 
+                "This is a heading," "This is a paragraph," "This is an image," and so on.
+            </p>
+
+            <div class="tag-explanation">
+                <strong>Key Concept:</strong> HTML tags usually come in pairs - an opening tag <code>&lt;tagname&gt;</code> 
+                and a closing tag <code>&lt;/tagname&gt;</code>. The content goes between them.
+            </div>
+
+            <h3>Simple HTML Example</h3>
+            <p>Let's look at a basic HTML page that includes common elements:</p>
+
+            <div class="code-example">
+                <h4>HTML Code:</h4>
+                <div class="code-block" style="font-family: 'Consolas', 'Courier New', monospace; line-height: 1.5;">
+                    <div><span style="color: #569CD6;">&lt;!DOCTYPE html&gt;</span></div>
+                    <div><span style="color: #569CD6;">&lt;html </span><span style="color: #9CDCFE;">lang</span>=<span style="color: #CE9178;">"en"</span><span style="color: #569CD6;">&gt;</span></div>
+                    <div><span style="color: #569CD6;">&lt;head&gt;</span></div>
+                    <div>    <span style="color: #569CD6;">&lt;meta </span><span style="color: #9CDCFE;">charset</span>=<span style="color: #CE9178;">"UTF-8"</span><span style="color: #569CD6;">&gt;</span></div>
+                    <div>    <span style="color: #569CD6;">&lt;title&gt;</span>My First Web Page<span style="color: #569CD6;">&lt;/title&gt;</span></div>
+                    <div><span style="color: #569CD6;">&lt;/head&gt;</span></div>
+                    <div><span style="color: #569CD6;">&lt;body&gt;</span></div>
+                    <div>    <span style="color: #569CD6;">&lt;h1&gt;</span>Welcome to My Website<span style="color: #569CD6;">&lt;/h1&gt;</span></div>
+                    <div>    <span style="color: #569CD6;">&lt;h2&gt;</span>About Me<span style="color: #569CD6;">&lt;/h2&gt;</span></div>
+                    <div>    </div>
+                    <div>    <span style="color: #569CD6;">&lt;p&gt;</span>Hi! I'm learning web development. HTML is the foundation </div>
+                    <div>       of every website you visit.<span style="color: #569CD6;">&lt;/p&gt;</span></div>
+                    <div>    </div>
+                    <div>    <span style="color: #569CD6;">&lt;p&gt;</span>Here are some things I'm learning:<span style="color: #569CD6;">&lt;/p&gt;</span></div>
+                    <div>    <span style="color: #569CD6;">&lt;ul&gt;</span></div>
+                    <div>        <span style="color: #569CD6;">&lt;li&gt;</span>HTML for structure<span style="color: #569CD6;">&lt;/li&gt;</span></div>
+                    <div>        <span style="color: #569CD6;">&lt;li&gt;</span>CSS for styling<span style="color: #569CD6;">&lt;/li&gt;</span></div>
+                    <div>        <span style="color: #569CD6;">&lt;li&gt;</span>JavaScript for interactivity<span style="color: #569CD6;">&lt;/li&gt;</span></div>
+                    <div>    <span style="color: #569CD6;">&lt;/ul&gt;</span></div>
+                    <div>    </div>
+                    <div>    <span style="color: #569CD6;">&lt;img </span><span style="color: #9CDCFE;">src</span>=<span style="color: #CE9178;">"design.png"</span> </div>
+                    <div>         <span style="color: #9CDCFE;">alt</span>=<span style="color: #CE9178;">"Learning Web Development"</span><span style="color: #569CD6;">&gt;</span></div>
+                    <div>    </div>
+                    <div>    <span style="color: #569CD6;">&lt;h3&gt;</span>Contact Me<span style="color: #569CD6;">&lt;/h3&gt;</span></div>
+                    <div>    <span style="color: #569CD6;">&lt;p&gt;</span>You can reach me at: </div>
+                    <div>       <span style="color: #569CD6;">&lt;a </span><span style="color: #9CDCFE;">href</span>=<span style="color: #CE9178;">"ctit25.dsp@ismt.edu.np.com"</span><span style="color: #569CD6;">&gt;</span>student@example.com<span style="color: #569CD6;">&lt;/a&gt;</span></div>
+                    <div>    <span style="color: #569CD6;">&lt;/p&gt;</span></div>
+                    <div><span style="color: #569CD6;">&lt;/body&gt;</span></div>
+                    <div><span style="color: #569CD6;">&lt;/html&gt;</span></div>
+                </div>
+            </div>
+
+                <h4>What This Code Produces:</h4>
+                <div class="output-box">
+                    <h1 style="color: #333; margin-top: 0;">Welcome to My Website</h1>
+                    <h2 style="color: #666;">About Me</h2>
+                    
+                    <p>Hi! I am Dipesh and I am learning web development. HTML is the foundation of every website you visit.</p>
+                    
+                    <p>Here are some things I am learning:</p>
+                    <ul>
+                        <li>HTML for structure</li>
+                        <li>CSS for styling</li>
+                        <li>JavaScript for interactivity</li>
+                    </ul>
+                    <h3 style="color: #666;">Inserted Image</h3>
+                    <img src="design.png" 
+                         alt="web design" style="max-width: 100%; height: 100px;">
+                    
+                    <h3 style="color: #666;">Contact Me</h3>
+                    <p>You can reach me at: 
+                       <a href="mailto:student@example.com" style="color: #007bff;">ctit25.dsp@ismt.edu.np.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <h3>Breaking Down the Code</h3>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                <ul style="margin: 0;">
+                    <li><code>&lt;!DOCTYPE html&gt;</code> - Tells the browser this is an HTML5 document</li>
+                    <li><code>&lt;html&gt;</code> - The root element that wraps all content</li>
+                    <li><code>&lt;head&gt;</code> - Contains metadata (info about the page, not visible content)</li>
+                    <li><code>&lt;title&gt;</code> - Sets the page title (appears in browser tab)</li>
+                    <li><code>&lt;body&gt;</code> - Contains all visible content</li>
+                    <li><code>&lt;h1&gt;, &lt;h2&gt;, &lt;h3&gt;</code> - Headings (h1 is largest, h6 is smallest)</li>
+                    <li><code>&lt;p&gt;</code> - Paragraphs of text</li>
+                    <li><code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code> - Unordered list and list items</li>
+                    <li><code>&lt;img&gt;</code> - Images (self-closing tag)</li>
+                    <li><code>&lt;a&gt;</code> - Links to other pages or email addresses</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p class="mb-0">&copy; 2025 | Dipesh Pandey | CET-138 Full Stack Development Portfolio</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is Full Stack Development</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .mb-0 {
+            margin-bottom: 0 !important;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .stack-diagram {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #dee2e6;
+        }
+        .layer {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .frontend { border-left-color: #28a745; }
+        .backend { border-left-color: #dc3545; }
+        .database { border-left-color: #ffc107; }
+        code {
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        html, body {
+        height: 100%;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .container {
+        flex: 1;
+    }
+
+    /* footer {
+        background:#2c3e50;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: auto; 
+        width: 100%;
+        position: auto;
+    } */
+    </style>
+</head>
+<body>
+    <header class="text-white text-center py-4 mb-0" 
+        style="background: linear-gradient(135deg, #1a252f, #2c3e50);
+               box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+               border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <h1>Understanding the Full Stack</h1>
+    <p class="mb-0">Combining Front-end and Back-end</p>
+    </header>
+
+    <!-- Menu Bar -->
+        <nav class="menu-bar">
+            <div class="menu-container">
+                <a href="index.html" class="menu-item">Home</a>
+                <a href="fullstack.html" class="menu-item active">Full Stack</a>
+                <a href="html.html" class="menu-item">HTML</a>
+                <a href="css.html" class="menu-item">CSS</a>
+                <a href="bootstrap.html" class="menu-item">Bootstrap</a>
+                <a href="javascript.html" class="menu-item">JavaScript</a>
+                <a href="project.html" class="menu-item">Project</a>
+            </div>
+        </nav>
+
+    <div class="container">
+
+        <div class="content">
+            <h2>What is Full Stack Development?</h2>
+            <p>
+                Think of full stack development like building a restaurant. You need the kitchen (backend), 
+                the dining room (frontend), and the storage/inventory system (database). A full stack developer 
+                can work on all three parts to create a complete dining experience!
+            </p>
+
+            <p>
+                In web development, the "stack" refers to the different layers of technology that work together 
+                to create a complete web application. Let me break this down in simple terms:
+            </p>
+
+            <div class="stack-diagram">
+                <h3>The Three Main Layers:</h3>
+                
+                <div class="layer frontend">
+                    <h4>🎨 Frontend (Client-Side)</h4>
+                    <p><strong>What it is:</strong> Everything users see and interact with directly</p>
+                    <p><strong>Technologies:</strong> <code>HTML</code>, <code>CSS</code>, <code>JavaScript</code>, <code>React</code>, <code>Vue</code></p>
+                    <p><strong>Like:</strong> The storefront of a shop - attractive, user-friendly, and functional</p>
+                </div>
+
+                <div class="layer backend">
+                    <h4>⚙️ Backend (Server-Side)</h4>
+                    <p><strong>What it is:</strong> The behind-the-scenes logic that processes requests and manages data</p>
+                    <p><strong>Technologies:</strong> <code>Node.js</code>, <code>Python</code>, <code>PHP</code>, <code>Java</code>, <code>Express.js</code></p>
+                    <p><strong>Like:</strong> The kitchen and staff - they prepare everything before serving it to customers</p>
+                </div>
+
+                <div class="layer database">
+                    <h4>🗄️ Database (Data Storage)</h4>
+                    <p><strong>What it is:</strong> Where all information is stored and organized</p>
+                    <p><strong>Technologies:</strong> <code>MySQL</code>, <code>PostgreSQL</code>, <code>MongoDB</code>, <code>SQLite</code></p>
+                    <p><strong>Like:</strong> The warehouse - organized storage for all inventory and records</p>
+                </div>
+            </div>
+
+            <h3>How They Work Together</h3>
+            <div style="background: #e9ecef; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <p><strong>Simple Example:</strong> User submits a contact form</p>
+                <ol>
+                    <li><strong>Frontend:</strong> User fills out a beautiful HTML form and clicks "Submit"</li>
+                    <li><strong>Backend:</strong> Server receives the form data, validates it, and processes it</li>
+                    <li><strong>Database:</strong> The processed information gets saved for future reference</li>
+                    <li><strong>Frontend:</strong> User sees a "Thank you!" message confirming their submission</li>
+                </ol>
+            </div>
+
+            <h3>Why Learn Full Stack?</h3>
+            <ul>
+                <li><strong>Complete Understanding:</strong> You see how all pieces fit together</li>
+                <li><strong>Problem Solving:</strong> You can troubleshoot issues anywhere in the application</li>
+                <li><strong>Career Flexibility:</strong> You can work on frontend, backend, or both</li>
+                <li><strong>Build Complete Projects:</strong> Create entire applications from start to finish</li>
+                <li><strong>Better Communication:</strong> Understand what other developers are talking about</li>
+            </ul>
+
+            <div style="background: #d4edda; padding: 20px; border-radius: 8px; margin-top: 30px; border-left: 4px solid #28a745;">
+                <h4>Key Points</h4>
+                <p>
+                    Full stack development doesn't mean you need to be an expert in everything. 
+                    It means understanding how different technologies work together and being 
+                    comfortable working with various parts of a web application. Most developers 
+                    have strengths in certain areas while maintaining working knowledge of the full stack.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p class="mb-0">&copy; 2025 | Dipesh Pandey | CET-138 Full Stack Development Portfolio</p>
+    </footer>
+   
+</body>
+</html>

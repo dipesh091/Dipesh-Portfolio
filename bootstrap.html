@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Framework</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .mb-0 {
+            margin-bottom: 0 !important;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+        .demo-section {
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .card {
+            border: none !important;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        html, body {
+        height: 100%;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .container {
+        flex: 1;
+    }
+
+    /* footer {
+        background:  #2c3e50;
+        color: white;                               
+        text-align: center;
+        padding: 15px 0;
+        margin-top: auto; 
+        width: 100%;
+    } */
+    </style>
+
+</head>
+<body>
+    <!-- <header class="bg-dark text-white text-center py-4 mb-0">
+        <h1>Bootstrap Framework</h1>
+        <p class="mb-0">Fast, Responsive Web Development</p>
+    </header> -->
+    <header class="text-white text-center py-4 mb-0" 
+        style="background: linear-gradient(135deg, #1a252f, #2c3e50);
+               box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+               border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <h1>Bootstrap Framework</h1>
+    <p class="mb-0">Fast, Responsive Web Development</p>
+    </header>
+
+    <!-- Menu Bar -->
+        <nav class="menu-bar">
+            <div class="menu-container">
+                <a href="index.html" class="menu-item">Home</a>
+                <a href="fullstack.html" class="menu-item">Full Stack</a>
+                <a href="html.html" class="menu-item">HTML</a>
+                <a href="css.html" class="menu-item">CSS</a>
+                <a href="bootstrap.html" class="menu-item active">Bootstrap</a>
+                <a href="javascript.html" class="menu-item">JavaScript</a>
+                <a href="project.html" class="menu-item">Project</a>
+            </div>
+        </nav>
+
+    <div class="container">
+        <div class="content">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="card-title">What is Bootstrap?</h2>
+                <p class="card-text">
+                    Bootstrap is like having a professional interior designer's toolkit at your fingertips! 
+                    Instead of writing CSS from scratch, Bootstrap provides pre-built, beautiful components 
+                    that you can use immediately. Think of it as IKEA furniture for web development - 
+                    high-quality, ready-to-use pieces that you can quickly assemble into a beautiful website.
+                </p>
+                <p class="card-text">
+                    Bootstrap handles the hard work of making websites look good on all devices (phones, tablets, computers) 
+                    and provides a consistent design system. You just add special CSS class names to your HTML, 
+                    and Bootstrap does the styling magic!
+                </p>
+            </div>
+        </div>
+        
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">Bootstrap Button Examples</h3>
+            </div>
+            <div class="card-body">
+                <p>Here's how easy it is to create professional-looking buttons with Bootstrap:</p>
+                
+                <div class="code-example">
+                    <h4>Bootstrap Buttons Code:</h4>
+                    <div class="code-block" style="font-family: 'Consolas', 'Courier New', monospace; line-height: 1.5;">
+                        <h5>Different button with different color</h5>
+                        <div><span style="color: #808080;"></span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-primary"</span><span style="color: #569CD6;">&gt;</span>Primary Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-success"</span><span style="color: #569CD6;">&gt;</span>Success Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-danger"</span><span style="color: #569CD6;">&gt;</span>Danger Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-warning"</span><span style="color: #569CD6;">&gt;</span>Warning Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-info"</span><span style="color: #569CD6;">&gt;</span>Info Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-secondary"</span><span style="color: #569CD6;">&gt;</span>Secondary Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                        <div></div><br>
+                        <h5>Different button sizes</h5>
+                        <div><span style="color: #808080;"></span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-primary btn-lg"</span><span style="color: #569CD6;">&gt;</span>Large Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-primary btn-sm"</span><span style="color: #569CD6;">&gt;</span>Small Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                        <div></div>
+                        <div><span style="color: #808080;"></span></div>
+                        <div><span style="color: #569CD6;">&lt;button </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-outline-primary"</span><span style="color: #569CD6;">&gt;</span>Outline Button<span style="color: #569CD6;">&lt;/button&gt;</span></div>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <h4>Button Demo:</h4>
+                    <button class="btn btn-primary me-2 mb-2">Primary Button</button>
+                    <button class="btn btn-success me-2 mb-2">Success Button</button>
+                    <button class="btn btn-danger me-2 mb-2">Danger Button</button>
+                    <button class="btn btn-warning me-2 mb-2">Warning Button</button>
+                    <button class="btn btn-info me-2 mb-2">Info Button</button>
+                    <button class="btn btn-secondary me-2 mb-2">Secondary Button</button>
+                    
+                    <hr>
+                    
+                    <button class="btn btn-primary btn-lg me-2 mb-2">Large Button</button>
+                    <button class="btn btn-primary btn-sm me-2 mb-2">Small Button</button>
+                    <button class="btn btn-outline-primary me-2 mb-2">Outline Button</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">Bootstrap Grid System</h3>
+            </div>
+            <div class="card-body">
+                <p>Bootstrap's grid system makes it easy to create responsive layouts that work on all screen sizes:</p>
+                
+                <div class="code-example">
+                    <h4>Bootstrap Cards Code:</h4>
+                    <div class="code-block" style="font-family: 'Consolas', 'Courier New', monospace; line-height: 1.5;">
+                        <div><span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"container"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>    <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"row"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>        <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"col-md-4"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>            <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>                <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-body"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;h5 </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-title"</span><span style="color: #569CD6;">&gt;</span>Card 1<span style="color: #569CD6;">&lt;/h5&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;p </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-text"</span><span style="color: #569CD6;">&gt;</span>This card takes up 1/3 of the width on medium screens and larger.<span style="color: #569CD6;">&lt;/p&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;a </span><span style="color: #9CDCFE;">href</span>=<span style="color: #CE9178;">"#"</span> <span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-primary"</span><span style="color: #569CD6;">&gt;</span>Learn More<span style="color: #569CD6;">&lt;/a&gt;</span></div>
+                        <div>                <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>            <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>        <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>        <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"col-md-4"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>            <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>                <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-body"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;h5 </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-title"</span><span style="color: #569CD6;">&gt;</span>Card 2<span style="color: #569CD6;">&lt;/h5&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;p </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-text"</span><span style="color: #569CD6;">&gt;</span>On small screens, these cards stack vertically for better mobile viewing.<span style="color: #569CD6;">&lt;/p&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;a </span><span style="color: #9CDCFE;">href</span>=<span style="color: #CE9178;">"#"</span> <span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-success"</span><span style="color: #569CD6;">&gt;</span>Discover<span style="color: #569CD6;">&lt;/a&gt;</span></div>
+                        <div>                <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>            <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>        <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>        <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"col-md-4"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>            <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>                <span style="color: #569CD6;">&lt;div </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-body"</span><span style="color: #569CD6;">&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;h5 </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-title"</span><span style="color: #569CD6;">&gt;</span>Card 3<span style="color: #569CD6;">&lt;/h5&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;p </span><span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"card-text"</span><span style="color: #569CD6;">&gt;</span>Bootstrap automatically handles the responsive behavior for you!<span style="color: #569CD6;">&lt;/p&gt;</span></div>
+                        <div>                    <span style="color: #569CD6;">&lt;a </span><span style="color: #9CDCFE;">href</span>=<span style="color: #CE9178;">"#"</span> <span style="color: #9CDCFE;">class</span>=<span style="color: #CE9178;">"btn btn-info"</span><span style="color: #569CD6;">&gt;</span>Explore<span style="color: #569CD6;">&lt;/a&gt;</span></div>
+                        <div>                <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>            <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>        <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div>    <span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                        <div><span style="color: #569CD6;">&lt;/div&gt;</span></div>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <h4>Grid Demo:</h4>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Card 1</h5>
+                                    <p class="card-text">This card takes up 1/3 of the width on medium screens and larger.</p>
+                                    <a href="#" class="btn btn-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Card 2</h5>
+                                    <p class="card-text">On small screens, these cards stack vertically for better mobile viewing.</p>
+                                    <a href="#" class="btn btn-success">Discover</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Card 3</h5>
+                                    <p class="card-text">Bootstrap automatically handles the responsive behavior for you!</p>
+                                    <a href="#" class="btn btn-info">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">Understanding Bootstrap Classes</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h4>Button Classes:</h4>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item"><code>.btn</code> - Base button class</li>
+                            <li class="list-group-item"><code>.btn-primary</code> - Blue button style</li>
+                            <li class="list-group-item"><code>.btn-lg</code> - Large size button</li>
+                            <li class="list-group-item"><code>.btn-outline-*</code> - Outline style buttons</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <h4>Grid Classes:</h4>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item"><code>.container</code> - Centers and contains content</li>
+                            <li class="list-group-item"><code>.row</code> - Horizontal group of columns</li>
+                            <li class="list-group-item"><code>.col-md-4</code> - Takes 4/12 of width on medium+ screens</li>
+                            <li class="list-group-item"><code>.card</code> - Flexible content container</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-success">
+            <h4 class="alert-heading">Bootstrap Benefits</h4>
+            <ul class="mb-0">
+                <li><strong>Speed:</strong> Build beautiful interfaces quickly without writing custom CSS</li>
+                <li><strong>Consistency:</strong> All components follow the same design system</li>
+                <li><strong>Responsive:</strong> Works perfectly on mobile, tablet, and desktop</li>
+                <li><strong>Professional:</strong> Used by millions of websites, so it's battle-tested</li>
+                <li><strong>Customizable:</strong> You can override styles to match your brand</li>
+            </ul>
+        </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <footer>
+        <p class="mb-0">&copy; 2025 | Dipesh Pandey | CET-138 Full Stack Development Portfolio</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Project Demo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #f4f4f4;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        .mb-0 {
+            margin-bottom: 0 !important;
+        }
+        .project-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        .digital-clock {
+            font-family: 'Courier New', monospace;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .time-format-toggle {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 25px;
+            padding: 8px 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+        .time-format-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+        .calculator {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .calc-display {
+            background: #1a252f;
+            color: #00ff88;
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: right;
+            margin-bottom: 15px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            border: 2px solid #34495e;
+        }
+        .calc-btn {
+            width: 100%;
+            height: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            margin: 3px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .calc-btn.number {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        .calc-btn.operator {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        .calc-btn.equals {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+        .calc-btn:hover {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .form-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .submitted-data {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            display: none;
+        }
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        html, body {
+        height: 100%;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .container {
+        flex: 1;
+    }
+
+    /* footer {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: auto; 
+        width: 100%;
+    } */
+    </style>
+</head>
+<body>
+    <header class="text-white text-center py-4 mb-0" 
+        style="background: linear-gradient(135deg, #1a252f, #2c3e50);
+               box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+               border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <h1>Complete Project</h1>
+    <p class="mb-0">Combining HTML, CSS, Bootstrap and JavaScript together</p>
+    </header>
+
+    <!-- Menu Bar -->
+    <nav class="menu-bar">
+        <div class="menu-container">
+            <a href="index.html" class="menu-item">Home</a>
+            <a href="fullstack.html" class="menu-item">Full Stack</a>
+            <a href="html.html" class="menu-item">HTML</a>
+            <a href="css.html" class="menu-item">CSS</a>
+            <a href="bootstrap.html" class="menu-item">Bootstrap</a>
+            <a href="javascript.html" class="menu-item">JavaScript</a>
+            <a href="project.html" class="menu-item active">Project</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="project-header">
+            <h1 class="text-center mb-4"> Complete Full Stack Project</h1>
+            <p class="lead text-center">
+                This project demonstrates how HTML, CSS, Bootstrap, and JavaScript work together to create 
+                a complete web application with multiple interactive features.
+            </p>
+            <div class="row text-center mt-4">
+                <div class="col-md-3">
+                    <div class="badge bg-primary p-3 mb-2" style="font-size: 1rem;">HTML</div>
+                    <p><small>Structure & Content</small></p>
+                </div>
+                <div class="col-md-3">
+                    <div class="badge bg-success p-3 mb-2" style="font-size: 1rem;">CSS</div>
+                    <p><small>Styling & Layout</small></p>
+                </div>
+                <div class="col-md-3">
+                    <div class="badge bg-info p-3 mb-2" style="font-size: 1rem;">Bootstrap</div>
+                    <p><small>Responsive Design</small></p>
+                </div>
+                <div class="col-md-3">
+                    <div class="badge bg-warning p-3 mb-2" style="font-size: 1rem;">JavaScript</div>
+                    <p><small>Interactivity</small></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Contact Form Section -->
+            <div class="col-lg-6">
+                <div class="feature-card card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">Faculty Form with Validation</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>A faculty form that demonstrates frontend validation and data handling:</p>
+                        
+                        <div class="form-section">
+                            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name </label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name </label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address </label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="faculty" class="form-label">Faculty</label>
+                                    <select class="form-select" id="faculty">
+                                        <option value="">Choose a faculty...</option>
+                                        <option value="Bsc.IT">Bsc.IT</option>
+                                        <option value="Cybersecurity">Cybersecurity</option>
+                                        <option value="BHM">BMH</option>
+                                        <option value="MBA">MBA</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Query </label>
+                                    <textarea class="form-control" id="message" rows="4" required 
+                                              placeholder=""></textarea>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        Send Message
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <div class="submitted-data" id="submittedData">
+                                <h5>✅ Form Submitted Successfully!</h5>
+                                <div id="dataDisplay"></div>
+                                <button class="btn btn-secondary mt-2" onclick="clearForm()">Submit Another</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Clock Section -->
+            <div class="col-lg-6">
+                <div class="feature-card card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="mb-0">Real-Time Digital Clock</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>A live digital clock that updates every second with 12/24 hour format toggle:</p>
+                        
+                        <div class="text-center p-4">
+                            <div class="digital-clock" id="digitalClock">
+                                Loading...
+                            </div>
+                            <p class="mt-3 text-muted">
+                                <span id="dateDisplay"></span>
+                            </p>
+                            
+                            <!-- Time Format Toggle Button -->
+                            <div class="mb-3">
+                                <button class="time-format-toggle" id="timeFormatToggle" onclick="toggleTimeFormat()">
+                                    Switch to 12 Hour
+                                </button>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-4">
+                                    <div class="card bg-light">
+                                        <div class="card-body text-center py-2">
+                                            <h6 class="mb-1">Hours</h6>
+                                            <span id="hours" class="h4 text-primary">00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="card bg-light">
+                                        <div class="card-body text-center py-2">
+                                            <h6 class="mb-1">Minutes</h6>
+                                            <span id="minutes" class="h4 text-success">00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="card bg-light">
+                                        <div class="card-body text-center py-2">
+                                            <h6 class="mb-1">Seconds</h6>
+                                            <span id="seconds" class="h4 text-danger">00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Section -->
+        <div class="row mt-4">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="feature-card card">
+                    <div class="card-header bg-dark text-white">
+                        <h3 class="mb-0">Interactive Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-center">A fully functional calculator built with JavaScript and styled with CSS:</p>
+                        
+                        <div class="calculator mx-auto" style="max-width: 300px;">
+                            <div class="calc-display" id="calcDisplay">0</div>
+                            
+                            <div class="row g-1">
+                                <div class="col-3">
+                                    <button class="calc-btn operator" onclick="clearCalculator()">C</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn operator" onclick="deleteLast()">⌫</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn operator" onclick="appendToDisplay('/')">/</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn operator" onclick="appendToDisplay('*')">×</button>
+                                </div>
+                                
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('7')">7</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('8')">8</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('9')">9</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn operator" onclick="appendToDisplay('-')">-</button>
+                                </div>
+                                
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('4')">4</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('5')">5</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('6')">6</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn operator" onclick="appendToDisplay('+')">+</button>
+                                </div>
+                                
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('1')">1</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('2')">2</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('3')">3</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn equals" onclick="calculateResult()">=</button>
+                                </div>
+                                
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('0')">0</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('00')">00</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('000')">000</button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="calc-btn number" onclick="appendToDisplay('.')">.</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Explanation -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="feature-card card">
+                    <div class="card-header bg-warning text-dark">
+                        <h3 class="mb-0">How This Full Stack Project Works</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4>Frontend Technologies:</h4>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <strong>HTML:</strong> Provides the structure and content for forms, buttons, and displays
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>CSS:</strong> Custom styling for gradients, animations, and visual effects
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Bootstrap:</strong> Responsive grid system, form components, and utility classes
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>JavaScript:</strong> Handles user interactions, form validation, calculations, and real-time updates
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h4>Key Features Demonstrated:</h4>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <strong>Form Validation:</strong> Client-side validation with real-time feedback
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Data Processing:</strong> Capturing and displaying user input
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Real-time Updates:</strong> Live clock with 12/24 hour format toggle
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Mathematical Operations:</strong> Complete calculator functionality
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Responsive Design:</strong> Works on all screen sizes
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="mb-0">&copy; 2025 | Dipesh Pandey | CET-138 Full Stack Development Portfolio</p>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentCalculation = '';
+        let shouldResetDisplay = false;
+        let is24HourFormat = true; // Default to 24-hour format
+
+        // Form handling functions
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Prevent page reload
+            
+            // Get form data
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const facultySelect = document.getElementById('faculty');
+            const faculty = facultySelect.options[facultySelect.selectedIndex].text;
+            const query = document.getElementById('message').value;
+            
+            // Validate email format (additional validation)
+            if (!isValidEmail(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Display submitted data
+            const dataDisplay = document.getElementById('dataDisplay');
+            dataDisplay.innerHTML = `
+                <p><strong>Name:</strong> ${firstName} ${lastName}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Faculty:</strong> ${faculty || 'Not specified'}</p>
+                <p><strong>Query:</strong> ${query}</p>
+                <p><strong>Submitted at:</strong> ${new Date().toLocaleString()}</p>
+            `;
+            
+            // Hide form, show success message
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('submittedData').style.display = 'block';
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function clearForm() {
+            // Reset form and show it again
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactForm').style.display = 'block';
+            document.getElementById('submittedData').style.display = 'none';
+        }
+
+        // Time format toggle function
+        function toggleTimeFormat() {
+            is24HourFormat = !is24HourFormat;
+            const toggleButton = document.getElementById('timeFormatToggle');
+            
+            if (is24HourFormat) {
+                toggleButton.textContent = 'Switch to 12 Hour';
+            } else {
+                toggleButton.textContent = 'Switch to 24 Hour';
+            }
+            
+            // Update the clock immediately
+            updateClock();
+        }
+
+        // Digital Clock functions
+        function updateClock() {
+            const now = new Date();
+            
+            let hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            
+            let displayHours;
+            let ampm = '';
+            
+            if (is24HourFormat) {
+                // 24-hour format
+                displayHours = hours.toString().padStart(2, '0');
+                ampm = hours >= 12 ? 'PM' : 'AM';
+            } else {
+                // 12-hour format
+                ampm = hours >= 12 ? 'PM' : 'AM';
+                displayHours = hours % 12;
+                displayHours = displayHours ? displayHours : 12; // the hour '0' should be '12'
+                displayHours = displayHours.toString().padStart(2, '0');
+            }
+            
+            // Update main clock display
+            const timeString = `${displayHours}:${minutes}:${seconds}${ampm ? ' ' + ampm : ''}`;
+            document.getElementById('digitalClock').textContent = timeString;
+            
+            // Update individual components (always show actual hour for component display)
+            document.getElementById('hours').textContent = displayHours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+            
+            // Format date
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Calculator functions
+        function appendToDisplay(value) {
+            const display = document.getElementById('calcDisplay');
+            
+            if (shouldResetDisplay) {
+                display.textContent = '';
+                shouldResetDisplay = false;
+            }
+            
+            if (display.textContent === '0' && value !== '.') {
+                display.textContent = value;
+            } else {
+                display.textContent += value;
+            }
+            
+            currentCalculation = display.textContent;
+        }
+
+        function clearCalculator() {
+            document.getElementById('calcDisplay').textContent = '0';
+            currentCalculation = '';
+            shouldResetDisplay = false;
+        }
+
+        function deleteLast() {
+            const display = document.getElementById('calcDisplay');
+            if (display.textContent.length > 1) {
+                display.textContent = display.textContent.slice(0, -1);
+            } else {
+                display.textContent = '0';
+            }
+            currentCalculation = display.textContent;
+        }
+
+        function calculateResult() {
+            const display = document.getElementById('calcDisplay');
+            try {
+                // Replace × with * for calculation
+                const calculation = display.textContent.replace(/×/g, '*');
+                const result = eval(calculation);
+                
+                if (isFinite(result)) {
+                    display.textContent = result.toString();
+                    currentCalculation = result.toString();
+                    shouldResetDisplay = true;
+                } else {
+                    display.textContent = 'Error';
+                    shouldResetDisplay = true;
+                }
+            } catch (error) {
+                display.textContent = 'Error';
+                shouldResetDisplay = true;
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start the clock
+            updateClock();
+            setInterval(updateClock, 1000);
+            
+            // Initialize calculator
+            clearCalculator();
+        });
+    </script>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
